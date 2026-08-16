@@ -44,10 +44,14 @@
   --console-fg:   #e6e5f0;
   --console-line: #322e55;
 
-  /* Foreground for accent/danger *fills*. It cannot be a fixed #fff: the dark
-     palette lightens those fills for legibility as text, and white on them
-     drops to 3.49:1 (primary) and 2.87:1 (danger). See the dark block. */
-  --on-fill: #fff;
+  /* Fills for accent/danger *controls*, kept separate from the tokens above.
+     --accent and --danger are lightened in dark mode so they stay legible as
+     text — a tag, a link, an error message. That is exactly what makes them
+     fail underneath a white label: white drops to 3.49:1 on a dark-mode
+     primary button and 2.87:1 on a danger one. These stay dark enough for
+     white in either theme, so a filled control looks the same in both. */
+  --accent-fill: var(--accent);      /* white on it: 5.37:1 */
+  --danger-fill: var(--danger);      /* white on it: 5.10:1 */
 
   /* --- Accent: calm indigo --- */
   --accent:      #5b5bd6;
@@ -130,8 +134,11 @@
   --console-fg:   #e6e5f0;
   --console-line: #2b2750;
 
-  /* Filled controls take a dark foreground here — see --on-fill above. */
-  --on-fill: var(--paper);
+  /* The light values, deliberately — see --accent-fill above. Flipping the
+     *label* dark instead was the first attempt: it passes at 5.29:1 and still
+     reads as broken, because dark text on a pale button looks unstyled. */
+  --accent-fill: #5b5bd6;
+  --danger-fill: #c63a4f;
 
   --accent:      #7d7cf0;
   --accent-ink:  #a3a2f8;

@@ -36,8 +36,8 @@
 .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn--primary {
-  --_bg: var(--accent);
-  --_fg: var(--on-fill);
+  --_bg: var(--accent-fill);
+  --_fg: #fff;
   --_bd: transparent;
   box-shadow: 0 1px 2px rgba(30, 27, 57, .18), 0 2px 8px rgba(91, 91, 214, .28);
 }
@@ -49,7 +49,7 @@
   box-shadow: none;
 }
 
-.btn--danger { --_bg: var(--danger); --_fg: var(--on-fill); --_bd: transparent; }
+.btn--danger { --_bg: var(--danger-fill); --_fg: #fff; --_bd: transparent; }
 
 .btn--sm { padding: 6px 12px; font-size: var(--fs-1); border-radius: 6px; }
 .btn--notch { border-radius: var(--radius-lg); }
@@ -73,9 +73,9 @@
    just as wrong. Gate the lot; :active and :focus-visible carry touch feedback. */
 @media (hover: hover) {
   .btn:hover          { background: var(--panel-2); box-shadow: var(--shadow-2); transform: translateY(-1px); }
-  .btn--primary:hover { --_bg: var(--accent-hi); color: var(--on-fill); }
+  .btn--primary:hover { --_bg: var(--accent-hi); color: #fff; }
   .btn--ghost:hover   { --_bg: var(--panel-3); box-shadow: none; }
-  .btn--danger:hover  { background: var(--danger); color: var(--on-fill); filter: brightness(1.07); }
+  .btn--danger:hover  { background: var(--danger-fill); color: #fff; filter: brightness(1.07); }
   .btn-icon:hover     { background: var(--panel-2); color: var(--accent-ink); }
 
   .tab:hover                 { color: var(--ink-900); }

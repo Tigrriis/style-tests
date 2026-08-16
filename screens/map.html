@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map — Style Tests</title>
+<link rel="stylesheet" id="pack-theme" href="../styles/arete-hud/theme.css">
+<link rel="stylesheet" id="pack-components" href="../styles/arete-hud/components.css">
+<link rel="stylesheet" href="../assets/screens.css">
+<link rel="stylesheet" href="../assets/harness.css">
+<script src="../assets/switcher.js"></script>
+</head>
+<body>
+
+<!-- Stand-in for lostpetsmap: filter rail, map canvas, result cards.
+     The "map" is a CSS stand-in so the harness stays dependency-free. -->
+
+<header class="app-header">
+  <div class="app-header__brand">
+    <span class="app-header__logo">◧ PetMap</span>
+    <span class="app-header__sub">Lost &amp; found · Tasmania</span>
+  </div>
+  <nav class="row gap-2">
+    <button class="btn btn--primary btn--sm" type="button">+ Report a pet</button>
+    <button class="btn btn--ghost btn--sm" type="button">My reports</button>
+    <button class="btn btn--ghost btn--sm" type="button">Log in</button>
+  </nav>
+</header>
+
+<main class="page page--wide">
+
+  <div class="spread wrap mb-4">
+    <div>
+      <span class="kicker">Within 15 km of Hobart</span>
+      <h1 class="hud-title mt-4">Reports near you
+        <span class="hud-title__meta">37 ACTIVE</span>
+      </h1>
+    </div>
+    <div class="row gap-2">
+      <button class="btn btn--sm" type="button">List</button>
+      <button class="btn btn--sm" type="button">Map</button>
+    </div>
+  </div>
+
+  <div class="map-layout">
+
+    <!-- --------------------------------------------------- FILTER RAIL --- -->
+    <aside class="stack">
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">Filters</span></div>
+        <div class="panel__body">
+          <div class="field">
+            <label for="q">Search</label>
+            <input class="input" id="q" type="search" placeholder="Breed, name, suburb">
+          </div>
+          <div class="field">
+            <label for="species">Species</label>
+            <select class="select" id="species">
+              <option>All species</option>
+              <option selected>Cat</option>
+              <option>Dog</option>
+              <option>Bird</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="radius">Radius · 15 km</label>
+            <input class="input hud" id="radius" type="number" value="15" step="1">
+          </div>
+          <div class="field">
+            <span class="field-label">Status</span>
+            <!-- `.check` is inline-flex, so each one needs a block wrapper
+                 for `.stack` to space them vertically. -->
+            <div class="stack" style="margin-top:var(--sp-2)">
+              <div><label class="check"><input type="checkbox" checked> Missing</label></div>
+              <div><label class="check"><input type="checkbox" checked> Sighted</label></div>
+              <div><label class="check"><input type="checkbox"> Reunited</label></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel__foot spread">
+          <button class="btn btn--ghost btn--sm" type="button">Reset</button>
+          <button class="btn btn--primary btn--sm" type="button">Apply</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__body grid grid--2">
+          <div class="stat">
+            <span class="stat__value">37</span>
+            <span class="stat__label">Active reports</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">12</span>
+            <span class="stat__label">Reunited this month</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ------------------------------------------------------- CANVAS ---- -->
+    <div class="stack">
+      <!-- The grid fill sits on an inner element: `.panel` sets `background`
+           as a shorthand, which would wipe `.dotgrid`'s background-image if
+           both classes shared one element. -->
+      <div class="panel">
+        <div class="map-canvas dotgrid">
+          <div class="map-pin hud-frame hud-frame--accent" style="top:22%;left:28%"></div>
+          <div class="map-pin hud-frame hud-frame--accent" style="top:44%;left:52%"></div>
+          <div class="map-pin hud-frame hud-frame--accent" style="top:63%;left:34%"></div>
+          <div class="map-pin hud-frame hud-frame--accent" style="top:35%;left:71%"></div>
+          <div class="map-pin hud-frame hud-frame--accent" style="top:74%;left:66%"></div>
+          <span class="tag tag--accent">Map canvas — stand-in for Leaflet</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span class="legend__key"><span class="legend__glyph">●</span> Missing</span>
+        <span class="legend__key"><span class="legend__glyph">◆</span> Sighting</span>
+        <span class="legend__key"><span class="legend__glyph">✓</span> Reunited</span>
+        <span class="legend__key"><span class="legend__glyph">~</span> Approximate location</span>
+      </div>
+
+      <!-- ----------------------------------------------------- RESULTS --- -->
+      <div class="result-list">
+
+        <article class="panel">
+          <div class="panel__body result-card">
+            <div class="result-card__thumb dotgrid"></div>
+            <div>
+              <div class="row wrap gap-2 mb-4">
+                <strong style="font-size:var(--fs-3)">Marmalade</strong>
+                <span class="tag tag--danger">Missing</span>
+                <span class="tag">Cat · Ginger tabby</span>
+              </div>
+              <p class="muted" style="margin-bottom:var(--sp-2)">
+                Last seen near Waterworks Reserve, South Hobart. Very timid, will not
+                come to strangers — please call rather than approach.
+              </p>
+              <span class="mono muted">2.1 km away · reported 3 days ago</span>
+            </div>
+            <div class="result-card__aside row gap-2">
+              <button class="btn btn--sm" type="button">Details</button>
+              <button class="btn btn--primary btn--sm" type="button">I've seen them</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__body result-card">
+            <div class="result-card__thumb dotgrid"></div>
+            <div>
+              <div class="row wrap gap-2 mb-4">
+                <strong style="font-size:var(--fs-3)">Unnamed border collie</strong>
+                <span class="tag tag--warn">Sighted</span>
+                <span class="tag">Dog · Black &amp; white</span>
+              </div>
+              <p class="muted" style="margin-bottom:var(--sp-2)">
+                Seen twice along the Intercity Cycleway near Moonah. Wearing a faded
+                red collar, no tag visible.
+              </p>
+              <span class="mono muted">5.7 km away · reported 11 hours ago</span>
+            </div>
+            <div class="result-card__aside row gap-2">
+              <button class="btn btn--sm" type="button">Details</button>
+              <button class="btn btn--primary btn--sm" type="button">This is my pet</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__body result-card">
+            <div class="result-card__thumb dotgrid"></div>
+            <div>
+              <div class="row wrap gap-2 mb-4">
+                <strong style="font-size:var(--fs-3)">Pepper</strong>
+                <span class="tag tag--ok">Reunited</span>
+                <span class="tag">Cat · Grey shorthair</span>
+              </div>
+              <p class="muted" style="margin-bottom:var(--sp-2)">
+                Home safe after nine days. Found two streets away in a neighbour's shed.
+              </p>
+              <span class="mono muted">1.4 km away · closed yesterday</span>
+            </div>
+            <div class="result-card__aside row gap-2">
+              <button class="btn btn--sm" type="button">Details</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>PetMap</span>
+  <a href="#">Staying safe &amp; avoiding scams</a>
+  <span class="muted">Locations of missing pets are shown approximately.</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-root="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Tests</title>
+<link rel="stylesheet" href="assets/harness.css">
+<script src="assets/switcher.js"></script>
+<style>
+  /* The gallery deliberately renders outside any style pack, so a
+     half-finished pack can never make this page unreadable. */
+  body { margin: 0; background: #fbfbfc; }
+  @media (prefers-color-scheme: dark) { body { background: #101216; } }
+</style>
+</head>
+<body>
+
+<div class="h-page">
+  <h1>Style Tests</h1>
+  <p class="h-page__lede">
+    A harness for trying design systems against the screens we actually build. Every style
+    below is a drop-in pair of files — <code>theme.css</code> and <code>components.css</code> —
+    exposing the same class contract, so switching one for another is a two-file swap in
+    <strong>as3500design</strong>, <strong>lostpetsmap</strong> or any app that follows it.
+  </p>
+
+  <h2>Styles</h2>
+  <div class="h-grid" id="style-grid"></div>
+
+  <h2>Screens</h2>
+  <div class="h-grid">
+    <a class="h-card" href="screens/components.html">
+      <div class="h-card__name">Components</div>
+      <div class="h-card__tagline">Reference</div>
+      <p class="h-card__desc">Every class in the contract, in one place. The page a new
+        style pack has to pass before it goes anywhere near an app.</p>
+    </a>
+    <a class="h-card" href="screens/calculator.html">
+      <div class="h-card__name">Calculator</div>
+      <div class="h-card__tagline">as3500design</div>
+      <p class="h-card__desc">Dense input form, segment schedule and live design checks.
+        Tests numeric legibility, table density and pass/fail signalling.</p>
+    </a>
+    <a class="h-card" href="screens/map.html">
+      <div class="h-card__name">Map</div>
+      <div class="h-card__tagline">lostpetsmap</div>
+      <p class="h-card__desc">Filter rail, map canvas and result cards. Tests how the style
+        handles a consumer-facing browse-and-scan layout.</p>
+    </a>
+    <a class="h-card" href="screens/auth.html">
+      <div class="h-card__name">Sign-in</div>
+      <div class="h-card__tagline">Shared</div>
+      <p class="h-card__desc">Compact auth card plus an error state. The screen most
+        sensitive to a style's tone of voice.</p>
+    </a>
+  </div>
+
+  <h2>Using it</h2>
+  <p class="h-page__lede" style="margin-bottom:0">
+    Serve the folder with <code>python3 -m http.server 8000</code>. On any screen, press
+    <strong>1</strong>–<strong>9</strong> to jump between styles, <strong>←</strong>/<strong>→</strong>
+    to cycle, and <strong>D</strong> to toggle light and dark. Your selection follows you
+    from screen to screen. See <code>README.md</code> for how to add a style and how to
+    adopt one into an app.
+  </p>
+</div>
+
+<script>
+  // Cards are built from styles/styles.json so adding a pack needs no edit here.
+  document.addEventListener("stylepacks", function (e) {
+    var grid = document.getElementById("style-grid");
+    e.detail.forEach(function (pack) {
+      var card = document.createElement("a");
+      card.className = "h-card";
+      card.href = "screens/components.html?style=" + encodeURIComponent(pack.id);
+
+      var sw = document.createElement("div");
+      sw.className = "h-card__swatch";
+      (pack.swatch || []).forEach(function (c) {
+        var band = document.createElement("i");
+        band.style.background = c;
+        sw.appendChild(band);
+      });
+      card.appendChild(sw);
+
+      var name = document.createElement("div");
+      name.className = "h-card__name";
+      name.textContent = pack.name;
+      if (pack.baseline) {
+        var badge = document.createElement("span");
+        badge.className = "h-badge";
+        badge.textContent = "In use";
+        name.appendChild(badge);
+      }
+      card.appendChild(name);
+
+      var tagline = document.createElement("div");
+      tagline.className = "h-card__tagline";
+      tagline.textContent = pack.tagline;
+      card.appendChild(tagline);
+
+      var desc = document.createElement("p");
+      desc.className = "h-card__desc";
+      desc.textContent = pack.description;
+      card.appendChild(desc);
+
+      if (pack.best_for) {
+        var best = document.createElement("div");
+        best.className = "h-card__best";
+        best.textContent = "Best for: " + pack.best_for;
+        card.appendChild(best);
+      }
+
+      grid.appendChild(card);
+    });
+  });
+</script>
+
+</body>
+</html>

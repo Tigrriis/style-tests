@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components — Style Tests</title>
+<link rel="stylesheet" id="pack-theme" href="../styles/arete-hud/theme.css">
+<link rel="stylesheet" id="pack-components" href="../styles/arete-hud/components.css">
+<link rel="stylesheet" href="../assets/screens.css">
+<link rel="stylesheet" href="../assets/harness.css">
+<script src="../assets/switcher.js"></script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__brand">
+    <span class="app-header__logo">◧ Style Tests</span>
+    <span class="app-header__sub">Component reference</span>
+  </div>
+  <nav class="row gap-2">
+    <button class="btn btn--ghost btn--sm" type="button">Docs</button>
+    <button class="btn btn--primary btn--sm" type="button">Adopt style</button>
+  </nav>
+</header>
+
+<main class="page">
+
+  <div class="section">
+    <span class="kicker">Every class in the contract</span>
+    <h1 class="hud-title mt-4">Component reference
+      <span class="hud-title__meta">14 GROUPS</span>
+    </h1>
+    <p class="muted mt-4">
+      A style pack is only complete when every element on this page renders correctly in
+      both light and dark. Press <strong>D</strong> to check the other mode.
+    </p>
+  </div>
+
+  <!-- ------------------------------------------------------------ COLOUR -- -->
+  <section class="section">
+    <h2 class="hud-title">Token ramp</h2>
+    <div class="spec mt-4">
+      <span class="spec__label">--ink-900 … --ink-200</span>
+      <div class="grid grid--4">
+        <div class="swatch-chip" style="background:var(--ink-900)"><span>ink-900</span></div>
+        <div class="swatch-chip" style="background:var(--ink-700)"><span>ink-700</span></div>
+        <div class="swatch-chip" style="background:var(--ink-500)"><span>ink-500</span></div>
+        <div class="swatch-chip" style="background:var(--ink-300)"><span>ink-300</span></div>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="spec__label">--paper / --panel / --panel-2 / --panel-3</span>
+      <div class="grid grid--4">
+        <div class="swatch-chip" style="background:var(--paper)"><span>paper</span></div>
+        <div class="swatch-chip" style="background:var(--panel)"><span>panel</span></div>
+        <div class="swatch-chip" style="background:var(--panel-2)"><span>panel-2</span></div>
+        <div class="swatch-chip" style="background:var(--panel-3)"><span>panel-3</span></div>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="spec__label">--accent / --blue / signal colours</span>
+      <div class="grid grid--4">
+        <div class="swatch-chip" style="background:var(--accent)"><span>accent</span></div>
+        <div class="swatch-chip" style="background:var(--ok)"><span>ok</span></div>
+        <div class="swatch-chip" style="background:var(--warn)"><span>warn</span></div>
+        <div class="swatch-chip" style="background:var(--danger)"><span>danger</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- TYPE ----- -->
+  <section class="section">
+    <h2 class="hud-title">Typography</h2>
+    <div class="panel mt-4">
+      <div class="panel__body stack">
+        <div style="font-size:var(--fs-7);font-weight:800;line-height:1.05">Display 52</div>
+        <div style="font-size:var(--fs-6);font-weight:700">Readout 36</div>
+        <div style="font-size:var(--fs-5);font-weight:700">Section title 24</div>
+        <div style="font-size:var(--fs-4);font-weight:700">Panel title 18</div>
+        <p>Body copy at 13px. Pressure loss is calculated per AS/NZS 3500.1 using the
+          Colebrook–White relationship, with fixture loading units converted to a probable
+          simultaneous demand.</p>
+        <p class="mono">Mono 13 · 0123456789 · 1.618 L/s · Ø100 DN</p>
+        <p class="caps muted">Uppercase label with tracking</p>
+        <p><a href="#">An inline link</a> inside a sentence of body copy.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- BUTTONS ---- -->
+  <section class="section">
+    <h2 class="hud-title">Buttons</h2>
+    <div class="panel mt-4">
+      <div class="panel__body">
+        <div class="row wrap mb-4">
+          <button class="btn btn--primary" type="button">Primary</button>
+          <button class="btn" type="button">Default</button>
+          <button class="btn btn--ghost" type="button">Ghost</button>
+          <button class="btn btn--danger" type="button">Danger</button>
+          <button class="btn" type="button" disabled>Disabled</button>
+        </div>
+        <div class="row wrap">
+          <button class="btn btn--primary btn--sm" type="button">Small primary</button>
+          <button class="btn btn--sm" type="button">Small</button>
+          <button class="btn-icon" type="button" aria-label="Settings">⚙</button>
+          <button class="btn-icon" type="button" aria-label="Delete">✕</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ TABS ---- -->
+  <section class="section">
+    <h2 class="hud-title">Tabs &amp; toolbar</h2>
+    <div class="tabs mt-4">
+      <button class="tab is-active" type="button">Inputs</button>
+      <button class="tab" type="button">Results</button>
+      <button class="tab" type="button">Schematic</button>
+      <button class="tab" type="button">Report</button>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar__group">
+        <span class="toolbar__label">Units</span>
+        <button class="btn btn--sm" type="button">Metric</button>
+        <button class="btn btn--sm" type="button">Imperial</button>
+      </div>
+      <div class="toolbar__sep"></div>
+      <div class="toolbar__group">
+        <span class="toolbar__label">Layer</span>
+        <label class="check"><input type="checkbox" checked> Contours</label>
+        <label class="check"><input type="checkbox"> Cadastre</label>
+      </div>
+      <div class="toolbar__group" style="margin-left:auto">
+        <button class="btn btn--primary btn--sm" type="button">Recalculate</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- PANELS ---- -->
+  <section class="section">
+    <h2 class="hud-title">Panels</h2>
+    <div class="grid grid--2 mt-4">
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">Standard panel</span></div>
+        <div class="panel__body">
+          <p class="muted">The default raised surface. Carries the head / body / foot
+            slots used across every screen.</p>
+        </div>
+        <div class="panel__foot row">
+          <button class="btn btn--sm" type="button">Cancel</button>
+          <button class="btn btn--primary btn--sm" type="button">Save</button>
+        </div>
+      </div>
+
+      <div class="panel panel--ink">
+        <div class="panel__head"><span class="panel__title">Console panel</span></div>
+        <div class="panel__body">
+          <div class="stat">
+            <span class="stat__value">1.84 <span class="stat__unit">L/s</span></span>
+            <span class="stat__label">Peak simultaneous demand</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel hud-frame mt-4">
+      <div class="panel__body">
+        <span class="kicker">hud-frame</span>
+        <p class="muted mt-4" style="margin-bottom:0">
+          A framing device applied on top of a panel. Packs that do not use corner
+          brackets should still define <code class="mono">.hud-frame</code> as their own
+          equivalent emphasis treatment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- READOUTS --- -->
+  <section class="section">
+    <h2 class="hud-title">Readouts &amp; stats</h2>
+    <div class="grid grid--2 mt-4">
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">Key values</span></div>
+        <div class="panel__body">
+          <div class="readout">
+            <span class="readout__label">Velocity</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--ok">1.42 m/s</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Pressure at outlet</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--accent">248 kPa</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Head loss</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--warn">31.7 m</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Deflection ratio</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--fail">6.4 %</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">Statistics</span></div>
+        <div class="panel__body grid grid--3">
+          <div class="stat">
+            <span class="stat__value">42</span>
+            <span class="stat__label">Fixtures</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">DN100</span>
+            <span class="stat__label">Selected size</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">98<span class="stat__unit">%</span></span>
+            <span class="stat__label">Utilisation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ FORM ---- -->
+  <section class="section">
+    <h2 class="hud-title">Form controls</h2>
+    <div class="panel mt-4">
+      <div class="panel__body">
+        <div class="field-grid">
+          <div class="field">
+            <label for="c-text">Project name</label>
+            <input class="input" id="c-text" type="text" value="Sandy Bay Stage 3">
+          </div>
+          <div class="field">
+            <label for="c-num">Internal diameter · Di (mm)</label>
+            <input class="input hud" id="c-num" type="number" value="100" step="1">
+            <span class="field-hint">Nominal bore, not outside diameter.</span>
+          </div>
+          <div class="field">
+            <label for="c-select">Pipe material</label>
+            <select class="select" id="c-select">
+              <option>Copper Type B</option>
+              <option>PE100 PN16</option>
+              <option>Ductile iron</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-disabled">Derived value</label>
+            <input class="input hud" id="c-disabled" type="number" value="0.0082" disabled>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-textarea">Design notes</label>
+          <textarea class="textarea" id="c-textarea" rows="3">Booster set assumed off during peak hour.</textarea>
+        </div>
+        <div class="row wrap">
+          <label class="check"><input type="checkbox" checked> Include fire service</label>
+          <label class="check"><input type="checkbox"> Apply long-term modulus</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- TABLE ---- -->
+  <section class="section">
+    <h2 class="hud-title">Data table</h2>
+    <div class="panel mt-4">
+      <div class="scroll-x">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Segment</th><th>Material</th><th class="num">Length (m)</th>
+              <th class="num">Flow (L/s)</th><th class="num">Velocity (m/s)</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S1 — Meter to riser</td><td>Copper B</td><td class="num">12.40</td><td class="num">1.84</td><td class="num">1.42</td><td><span class="tag tag--ok">Pass</span></td></tr>
+            <tr><td>S2 — Riser L1–L4</td><td>Copper B</td><td class="num">14.00</td><td class="num">1.62</td><td class="num">1.98</td><td><span class="tag tag--warn">Review</span></td></tr>
+            <tr><td>S3 — Branch east</td><td>PE100</td><td class="num">28.75</td><td class="num">0.94</td><td class="num">2.61</td><td><span class="tag tag--danger">Fail</span></td></tr>
+            <tr><td>S4 — Branch west</td><td>PE100</td><td class="num">31.10</td><td class="num">0.88</td><td class="num">1.15</td><td><span class="tag tag--ok">Pass</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------- TAGS AND PROGRESS -- -->
+  <section class="section">
+    <h2 class="hud-title">Tags, progress &amp; legend</h2>
+    <div class="panel mt-4">
+      <div class="panel__body stack">
+        <div class="row wrap">
+          <span class="tag">Neutral</span>
+          <span class="tag tag--accent">Accent</span>
+          <span class="tag tag--ok">Pass</span>
+          <span class="tag tag--warn">Caution</span>
+          <span class="tag tag--danger">Fail</span>
+        </div>
+        <div>
+          <span class="spec__label">Capacity used — 72%</span>
+          <div class="progress"><div class="progress__fill" style="width:72%"></div></div>
+        </div>
+        <div>
+          <span class="spec__label">Perforated variant — 38%</span>
+          <div class="progress"><div class="progress__fill dotgrid--accent" style="width:38%"></div></div>
+        </div>
+        <div class="hazard" style="height:12px"></div>
+      </div>
+      <div class="legend">
+        <span class="legend__key"><span class="legend__glyph">↵</span> Confirm</span>
+        <span class="legend__key"><span class="legend__glyph">esc</span> Back</span>
+        <span class="legend__key"><span class="legend__glyph">⌘S</span> Save design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ----------------------------------------------------------- MODAL ---- -->
+  <section class="section">
+    <h2 class="hud-title">Modal</h2>
+    <p class="muted mt-4">Rendered inline here so it can be reviewed without interaction.</p>
+    <div class="modal mt-4" style="width:min(560px,100%)">
+      <div class="modal__head">
+        <span class="modal__title">Discard changes?</span>
+        <button class="modal__close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <p>This design has unsaved edits to four segments. Discarding cannot be undone.</p>
+        <div class="row" style="justify-content:flex-end">
+          <button class="btn btn--sm" type="button">Keep editing</button>
+          <button class="btn btn--danger btn--sm" type="button">Discard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Style Tests</span>
+  <span class="muted">Every pack must render this page correctly in light and dark.</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "$comment": "Registry of style packs. Add an entry here and the switcher + gallery pick it up automatically. 'id' must match the folder name under styles/.",
+  "default": "arete-hud",
+  "styles": [
+    {
+      "id": "arete-hud",
+      "name": "Arete HUD",
+      "tagline": "Technical instrument",
+      "description": "The style currently shipping in as3500design and lostpetsmap. Angular, high-contrast, data-forward: hairline borders instead of shadows, uppercase labels, mono numerics, 2px radii.",
+      "baseline": true,
+      "swatch": ["#0e1116", "#0a9ec2", "#f4f6f9"],
+      "best_for": "Engineering tools where numbers are the product."
+    },
+    {
+      "id": "drafting",
+      "name": "Drafting Table",
+      "tagline": "CAD paper",
+      "description": "Warm off-white drafting paper, blueprint-blue accent, ruled grid wells and dashed section breaks. Softer and more document-like than the HUD while staying unmistakably technical.",
+      "baseline": false,
+      "swatch": ["#1d3557", "#2f6f9f", "#faf7f0"],
+      "best_for": "Reports, printable calculation sheets, long-form technical reading."
+    },
+    {
+      "id": "soft",
+      "name": "Soft Product",
+      "tagline": "Modern consumer SaaS",
+      "description": "Rounded, roomy and friendly. Layered soft shadows, sentence-case labels, generous spacing and a calm indigo accent. The deliberate opposite of the HUD.",
+      "baseline": false,
+      "swatch": ["#1e1b39", "#5b5bd6", "#ffffff"],
+      "best_for": "Public-facing apps like lostpetsmap where first-time users matter more than density."
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "tagline": "Phosphor console",
+      "description": "Monospace throughout, square corners, no shadows and a noticeably tighter space scale. Light mode reads as a paper printout; dark mode is amber phosphor on black.",
+      "baseline": false,
+      "swatch": ["#0a0c0a", "#ffb000", "#eeefe9"],
+      "best_for": "Dense operator screens, admin and moderation queues, night field use."
+    }
+  ]
+}

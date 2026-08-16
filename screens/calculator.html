@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator — Style Tests</title>
+<link rel="stylesheet" id="pack-theme" href="../styles/arete-hud/theme.css">
+<link rel="stylesheet" id="pack-components" href="../styles/arete-hud/components.css">
+<link rel="stylesheet" href="../assets/screens.css">
+<link rel="stylesheet" href="../assets/harness.css">
+<script src="../assets/switcher.js"></script>
+</head>
+<body>
+
+<!-- Stand-in for as3500design: a dense input form feeding live results.
+     Numbers are illustrative and not a real design. -->
+
+<header class="app-header">
+  <div class="app-header__brand">
+    <span class="app-header__logo">◧ Flexible Pipes</span>
+    <span class="app-header__sub">AS/NZS 2566.1 · Buried pipeline structural design</span>
+  </div>
+  <nav class="row gap-2">
+    <span class="tag tag--warn">1 check to review</span>
+    <button class="btn btn--ghost btn--sm" type="button">Export PDF</button>
+    <button class="btn btn--primary btn--sm" type="button">Save design</button>
+  </nav>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar__group">
+    <span class="toolbar__label">Project</span>
+    <strong>Sandy Bay Stage 3</strong>
+  </div>
+  <div class="toolbar__sep"></div>
+  <div class="toolbar__group">
+    <span class="toolbar__label">Standard</span>
+    <button class="btn btn--sm" type="button">AS/NZS 2566.1</button>
+  </div>
+  <div class="toolbar__group" style="margin-left:auto">
+    <span class="toolbar__label">Last run</span>
+    <span class="mono muted">14:22:07</span>
+  </div>
+</div>
+
+<main class="page page--wide">
+
+  <div class="tabs mb-4">
+    <button class="tab is-active" type="button">Inputs</button>
+    <button class="tab" type="button">Results</button>
+    <button class="tab" type="button">Long section</button>
+    <button class="tab" type="button">Report</button>
+  </div>
+
+  <div class="split">
+
+    <!-- ------------------------------------------------------- INPUTS ---- -->
+    <div class="stack">
+
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__title">1 · Pipe characteristics</span>
+        </div>
+        <div class="panel__body">
+          <div class="field-grid">
+            <div class="field">
+              <label for="material">Material preset</label>
+              <select class="select" id="material">
+                <option selected>Steel — cement lined</option>
+                <option>PE100 PN16</option>
+                <option>PVC-O Series 2</option>
+                <option>Ductile iron</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="di">Internal diameter · Di (m)</label>
+              <input class="input hud" id="di" type="number" value="1.60" step="0.01">
+            </div>
+            <div class="field">
+              <label for="wall">Wall thickness · t (m)</label>
+              <input class="input hud" id="wall" type="number" value="0.008" step="0.001">
+              <span class="field-hint">Excludes lining and coating.</span>
+            </div>
+            <div class="field">
+              <label for="eb">Eb (MPa)</label>
+              <input class="input hud" id="eb" type="number" value="200000" step="1000">
+            </div>
+            <div class="field">
+              <label for="nu">Poisson ν</label>
+              <input class="input hud" id="nu" type="number" value="0.30" step="0.01">
+            </div>
+            <div class="field">
+              <label for="defl">Allowable Δy/D</label>
+              <input class="input hud" id="defl" type="number" value="0.030" step="0.005">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__title">2 · Installation</span>
+        </div>
+        <div class="panel__body">
+          <div class="field-grid">
+            <div class="field">
+              <label for="cover">Cover to crown · H (m)</label>
+              <input class="input hud" id="cover" type="number" value="2.40" step="0.05">
+            </div>
+            <div class="field">
+              <label for="trench">Trench width · Bd (m)</label>
+              <input class="input hud" id="trench" type="number" value="2.20" step="0.05">
+            </div>
+            <div class="field">
+              <label for="embed">Embedment class</label>
+              <select class="select" id="embed">
+                <option>H1 — compacted crushed rock</option>
+                <option selected>H2 — compacted sand</option>
+                <option>H3 — uncompacted</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="density">Fill density (kN/m³)</label>
+              <input class="input hud" id="density" type="number" value="20.0" step="0.5">
+            </div>
+          </div>
+          <div class="row wrap">
+            <label class="check"><input type="checkbox" checked> Include live load (T44)</label>
+            <label class="check"><input type="checkbox"> Trafficable surface</label>
+            <label class="check"><input type="checkbox" checked> Long-term modulus</label>
+          </div>
+        </div>
+        <div class="panel__foot spread">
+          <span class="muted">Changes recalculate automatically.</span>
+          <button class="btn btn--primary btn--sm" type="button">Recalculate</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">3 · Segment schedule</span></div>
+        <div class="scroll-x">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Segment</th><th class="num">Chainage</th><th class="num">Cover (m)</th>
+                <th class="num">Δy/D</th><th class="num">σh (MPa)</th><th>Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>CH 0 – 40</td><td class="num">0.000</td><td class="num">2.40</td><td class="num">0.021</td><td class="num">118</td><td><span class="tag tag--ok">Pass</span></td></tr>
+              <tr><td>CH 40 – 96</td><td class="num">40.00</td><td class="num">3.15</td><td class="num">0.027</td><td class="num">142</td><td><span class="tag tag--ok">Pass</span></td></tr>
+              <tr><td>CH 96 – 155</td><td class="num">96.00</td><td class="num">4.80</td><td class="num">0.034</td><td class="num">169</td><td><span class="tag tag--warn">Review</span></td></tr>
+              <tr><td>CH 155 – 212</td><td class="num">155.0</td><td class="num">2.05</td><td class="num">0.018</td><td class="num">104</td><td><span class="tag tag--ok">Pass</span></td></tr>
+              <tr><td>CH 212 – 260</td><td class="num">212.0</td><td class="num">1.20</td><td class="num">0.041</td><td class="num">205</td><td><span class="tag tag--danger">Fail</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ------------------------------------------------------ RESULTS ---- -->
+    <div class="stack sticky-col">
+
+      <div class="panel panel--ink">
+        <div class="panel__head">
+          <span class="panel__title">Governing case</span>
+        </div>
+        <div class="panel__body stack">
+          <div class="stat">
+            <span class="stat__value">0.041</span>
+            <span class="stat__label">Δy/D at CH 212 — allowable 0.030</span>
+          </div>
+          <div class="progress"><div class="progress__fill" style="width:100%"></div></div>
+          <span class="tag tag--danger">Exceeds allowable deflection</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><span class="panel__title">Design checks</span></div>
+        <div class="panel__body">
+          <div class="readout">
+            <span class="readout__label">Ring deflection</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--fail">0.041</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Buckling ratio</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--ok">2.85</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Wall strain εb</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value readout__value--warn">0.0028</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Hoop stress σh</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value">205 MPa</span>
+          </div>
+          <div class="readout">
+            <span class="readout__label">Soil modulus E′</span>
+            <span class="readout__dots"></span>
+            <span class="readout__value">7.0 MPa</span>
+          </div>
+        </div>
+        <div class="panel__foot">
+          <span class="kicker">Clause 4.3.2 governs</span>
+        </div>
+      </div>
+
+      <div class="panel hud-frame">
+        <div class="panel__body">
+          <span class="kicker">Suggested action</span>
+          <p class="mt-4" style="margin-bottom:0">
+            Increase cover at CH 212 to <span class="mono">1.80 m</span> or upgrade embedment
+            to H1 to bring deflection within the allowable limit.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="stat">
+          <span class="stat__value">260<span class="stat__unit">m</span></span>
+          <span class="stat__label">Total length</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">5</span>
+          <span class="stat__label">Segments</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <span>AS3500 Design</span>
+  <span class="muted">Illustrative values — not a real design.</span>
+</footer>
+
+</body>
+</html>

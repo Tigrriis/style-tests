@@ -1,0 +1,134 @@
+/* ============================================================================
+   SCREEN LAYOUT — assets/screens.css
+
+   Structure only: grids, widths, gaps. Every value here comes from a design
+   token, so this file is shared by all style packs and never decides how
+   anything *looks* — a pack changes the look purely by redefining tokens and
+   component rules.
+
+   If a rule in here starts specifying colour, border or type, it belongs in a
+   style pack instead.
+   ============================================================================ */
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-8);
+}
+.page--wide { max-width: 1440px; }
+.page--narrow { max-width: 460px; padding-top: var(--sp-7); }
+
+.section { margin-bottom: var(--sp-6); }
+.section__head { margin-bottom: var(--sp-4); }
+
+/* Generic responsive column sets ------------------------------------------- */
+.grid { display: grid; gap: var(--sp-4); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
+
+/* Form column pairs inside a panel */
+.field-grid {
+  display: grid;
+  gap: 0 var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+/* Calculator: inputs beside results ---------------------------------------- */
+.split {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Map: filter rail beside the canvas ---------------------------------------- */
+.map-layout {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: 290px minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .map-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.map-canvas {
+  position: relative;
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.map-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+
+.result-list { display: grid; gap: var(--sp-3); }
+
+.result-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: center;
+}
+/* The grid centres its items, so the thumb needs an explicit height rather
+   than relying on aspect-ratio against a stretched track. */
+.result-card__thumb { aspect-ratio: 1; min-height: 76px; }
+@media (max-width: 620px) {
+  .result-card { grid-template-columns: 56px minmax(0, 1fr); }
+  .result-card__aside { grid-column: 1 / -1; }
+}
+
+/* Sticky results column on tall calculator pages */
+.sticky-col { position: sticky; top: var(--sp-4); }
+@media (max-width: 900px) { .sticky-col { position: static; } }
+
+.spread { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.wrap { flex-wrap: wrap; }
+.gap-2 { gap: var(--sp-2); }
+.mt-4 { margin-top: var(--sp-4); }
+.mb-4 { margin-bottom: var(--sp-4); }
+.scroll-x { overflow-x: auto; }
+
+/* Spec-sheet labelling for the component gallery --------------------------- */
+.spec { margin-bottom: var(--sp-5); }
+.spec__label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+  color: var(--ink-400);
+}
+.swatch-chip {
+  height: 54px;
+  display: grid;
+  align-content: end;
+  padding: var(--sp-2);
+  border: 1px solid var(--line);
+}
+.swatch-chip span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+  background: var(--panel);
+  color: var(--ink-700);
+  padding: 1px 4px;
+  justify-self: start;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-top: 1px solid var(--line);
+  color: var(--ink-400);
+  font-size: var(--fs-1);
+}

@@ -18,7 +18,12 @@
   --ink-800: #2f2b52;
   --ink-700: #45416b;
   --ink-600: #5f5b82;
-  --ink-500: #7b7799;
+  /* --ink-500 is the secondary-text step and is used as text throughout
+     components.css, so it has to clear AA on the surfaces above: #7b7799
+     measured 3.98:1 on --paper. Same hue and saturation, 4% darker.
+     --ink-400 and lighter are for placeholders, disabled controls and
+     decoration only — they do not clear AA on light surfaces by design. */
+  --ink-500: #706c90;
   --ink-400: #9997b0;
   --ink-300: #bcbaca;
   --ink-200: #dedce6;
@@ -39,6 +44,15 @@
   --console-fg:   #e6e5f0;
   --console-line: #322e55;
 
+  /* Fills for accent/danger *controls*, kept separate from the tokens above.
+     --accent and --danger are lightened in dark mode so they stay legible as
+     text — a tag, a link, an error message. That is exactly what makes them
+     fail underneath a white label: white drops to 3.49:1 on a dark-mode
+     primary button and 2.87:1 on a danger one. These stay dark enough for
+     white in either theme, so a filled control looks the same in both. */
+  --accent-fill: var(--accent);      /* white on it: 5.37:1 */
+  --danger-fill: var(--danger);      /* white on it: 5.10:1 */
+
   /* --- Accent: calm indigo --- */
   --accent:      #5b5bd6;
   --accent-ink:  #4a49c4;
@@ -47,7 +61,9 @@
 
   /* --- Support + signal --- */
   --blue:   #3b6fd4;
-  --danger: #d2455a;
+  /* #d2455a fell just short both ways: 4.43:1 under white button text and
+     3.94:1 as tag text on --danger-soft. This clears both, at 5.10 and 4.53. */
+  --danger: #c63a4f;
   --warn:   #c2790f;
   --ok:     #15966b;
   --danger-soft: #fdeef0;
@@ -60,7 +76,9 @@
 
   --fs-0: 0.75rem;     /* 12 */
   --fs-1: 0.8125rem;   /* 13 */
-  --fs-2: 0.875rem;    /* 14 - body */
+  /* 15px body, not the 14 a dense tool would use: this is the public-facing
+     pack, and its body copy is read by first-time users on phones. */
+  --fs-2: 0.9375rem;   /* 15 - body */
   --fs-3: 1rem;        /* 16 */
   --fs-4: 1.125rem;    /* 18 */
   --fs-5: 1.5rem;      /* 24 */
@@ -115,6 +133,12 @@
   --console-bg:   #0f0d20;
   --console-fg:   #e6e5f0;
   --console-line: #2b2750;
+
+  /* The light values, deliberately — see --accent-fill above. Flipping the
+     *label* dark instead was the first attempt: it passes at 5.29:1 and still
+     reads as broken, because dark text on a pale button looks unstyled. */
+  --accent-fill: #5b5bd6;
+  --danger-fill: #c63a4f;
 
   --accent:      #7d7cf0;
   --accent-ink:  #a3a2f8;
